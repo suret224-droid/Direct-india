@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct India — Zero-Commission Homestays, Bazaar & 24h Return Taxis</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand h1 { font-size: 1.5rem; letter-spacing: -0.5px; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
+
+    .btn {
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .banner h2 { font-size: 1.05rem; color: #065f46; }
+    .banner p { font-size: 0.85rem; color: #047857; }
+    .badge-24h {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-top: 0.3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .type-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .type-badge.homestay { background: #dcfce7; color: #166534; }
+    .type-badge.bazaar { background: #fef3c7; color: #92400e; }
+    .type-badge.taxi { background: #fee2e2; color: #991b1b; }
+
+    .price { font-weight: 700; color: var(--primary-dark); font-size: 1rem; }
+    .card h3 { font-size: 1.05rem; }
+    .meta { font-size: 0.84rem; color: var(--muted); }
+    .timer { font-size: 0.78rem; color: var(--danger); font-weight: 600; }
+    .status-pending {
+      font-size: 0.72rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .card-actions a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.5rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .call-btn { background: var(--primary); color: #fff; }
+    .wa-btn { background: #22c55e; color: #fff; }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 500px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .upi-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin: 1rem 0;
+    }
+    .upi-box h4 { font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 0.25rem; }
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.5rem 0;
+    }
+    .upi-code {
+      background: #fff;
+      border: 1px solid #5eead4;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .hidden { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      display: none;
+      z-index: 100;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Direct India</h1>
+        <p>Zero-commission homestays, local bazaar &amp; 24h return taxis</p>
+      </div>
+      <button class="btn" onclick="openModal('homestay')">+ Add Listing</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="tabs">
+        <button class="tab active" data-tab="all" onclick="setTab('all')">All</button>
+        <button class="tab" data-tab="homestay" onclick="setTab('homestay')">Homestays</button>
+        <button class="tab" data-tab="bazaar" onclick="setTab('bazaar')">Bazaar</button>
+        <button class="tab" data-tab="taxi" onclick="setTab('taxi')">Return Taxi</button>
+      </div>
+      <div class="filters">
+        <select id="filterState" onchange="onFilterStateChange()">
+          <option value="">All States &amp; UTs</option>
+        </select>
+        <select id="filterCity" onchange="renderListings()">
+          <option value="">All Cities</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="Search homestay, route, product..." oninput="renderListings()" />
+      </div>
+    </section>
+
+    <section class="banner" id="taxiBanner">
+      <div>
+        <h2>Return Taxi Finder — Empty Return Cabs</h2>
+        <p>Book empty one-way return cabs across India directly from drivers at discounted return fares.</p>
+        <span class="badge-24h">Auto-deletes 24 hours after posting</span>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('taxi')">+ Post Return Taxi</button>
+    </section>
+
+    <section class="banner hidden" id="bazaarBanner">
+      <div>
+        <h2>Local Bazaar — Direct Shopkeepers</h2>
+        <p>Buy authentic regional handlooms, produce, dry fruits, tea, and crafts directly from local shopkeepers across India with zero middlemen.</p>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('bazaar')">+ List a Product</button>
+    </section>
+
+    <section id="listingsContainer" class="grid"></section>
+  </main>
+
+  <!-- Listing Modal -->
+  <div class="modal-backdrop" id="listingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Submit Direct Listing</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="listingForm" onsubmit="submitListing(event)">
+        <div class="form-group">
+          <label for="listingType">Listing Type</label>
+          <select id="listingType" onchange="toggleTypeFields()" required>
+            <option value="homestay">Homestay</option>
+            <option value="bazaar">Local Bazaar Product</option>
+            <option value="taxi">Return Taxi (Empty Cab)</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="stateInput">State / UT</label>
+            <select id="stateInput" onchange="populateModalCities()" required></select>
+          </div>
+          <div class="form-group">
+            <label for="cityInput">City / District</label>
+            <input type="text" id="cityInput" placeholder="e.g. Kullu, Jaipur" required />
+          </div>
+        </div>
+
+        <!-- Bazaar Fields -->
+        <div id="bazaarFields" class="hidden">
+          <div class="form-group">
+            <label for="shopName">Shop Name</label>
+            <input type="text" id="shopName" placeholder="e.g. Himalayan Handlooms" />
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Product Category</label>
+            <select id="productCategory">
+              <option>Handloom &amp; Woollens</option>
+              <option>Apples &amp; Produce</option>
+              <option>Spices &amp; Dry Fruits</option>
+              <option>Tea &amp; Herbs</option>
+              <option>Honey &amp; Jams</option>
+              <option>Handicrafts</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Taxi Fields -->
+        <div id="taxiFields" class="hidden">
+          <p class="meta" style="color:#92400e; background:#fef3c7; padding:0.5rem; border-radius:6px; margin-bottom:0.75rem;">
+            Return taxi posts are automatically deleted 24 hours after publishing to keep listings fresh.
+          </p>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="driverName">Driver Name</label>
+              <input type="text" id="driverName" placeholder="e.g. Rajesh Kumar" />
+            </div>
+            <div class="form-group">
+              <label for="vehicleType">Vehicle Type</label>
+              <input type="text" id="vehicleType" placeholder="e.g. Dzire, Innova, Ertiga" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="departureTime">Departure Timing / Availability</label>
+            <input type="text" id="departureTime" placeholder="e.g. Today 6:00 PM / Tomorrow morning" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="titleInput">Title (Name or Route)</label>
+          <input type="text" id="titleInput" placeholder="e.g. Pine View Homestay / Manali to Chandigarh" required />
+        </div>
+
+        <div class="form-group">
+          <label for="descInput">Location / Description</label>
+          <textarea id="descInput" rows="2" placeholder="Address, details, amenities, or pickup point" required></textarea>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="priceInput">Price / Rate</label>
+            <input type="text" id="priceInput" placeholder="e.g. ₹1500/night or ₹2200" required />
+          </div>
+          <div class="form-group">
+            <label for="phoneInput">Phone / WhatsApp Number (10 digits)</label>
+            <input type="tel" id="phoneInput" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required />
+          </div>
+        </div>
+
+        <div class="upi-box">
+          <h4>Vendor Subscription &amp; Fee Verification — ₹199 / month</h4>
+          <p class="meta">Pay via UPI to publish your listing:</p>
+          <div class="upi-id-row">
+            <span class="upi-code" id="upiIdText">weirdbrain420@okaxis</span>
+            <button type="button" class="btn btn-outline" style="padding:0.3rem 0.6rem; font-size:0.78rem;" onclick="copyUPI()">Copy UPI ID</button>
+            <a class="btn btn-primary" style="padding:0.35rem 0.7rem; font-size:0.78rem; text-decoration:none;" href="upi://pay?pa=weirdbrain420@okaxis&pn=Direct%20India&am=199&cu=INR&tn=Vendor%20Subscription">Pay via UPI App</a>
+          </div>
+          <div class="form-group" style="margin-top:0.6rem; margin-bottom:0.3rem;">
+            <label for="utrInput">Transaction / UTR Reference ID (12 digits)</label>
+            <input type="text" id="utrInput" pattern="[0-9A-Za-z]{8,22}" placeholder="Enter 12-digit UTR number" required />
+          </div>
+          <p class="meta">Payment is recorded as <strong>Pending Verification</strong> against UPI ID <code>weirdbrain420@okaxis</code> until confirmed.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem; font-size:0.95rem;">
+          Publish Direct Listing
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Listing published!</div>
+
+  <script>
+    const STATES_AND_CITIES = {
+      "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Tirupati", "Araku Valley"],
+      "Arunachal Pradesh": ["Tawang", "Itanagar", "Ziro", "Bomdila"],
+      "Assam": ["Guwahati", "Kaziranga", "Jorhat", "Silchar"],
+      "Bihar": ["Patna", "Bodh Gaya", "Rajgir", "Darbhanga"],
+      "Chhattisgarh": ["Raipur", "Bilaspur", "Jagdalpur"],
+      "Goa": ["Panaji", "Margao", "Calangute", "Anjuna"],
+      "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Bhuj", "Dwarka"],
+      "Haryana": ["Chandigarh", "Gurugram", "Panchkula", "Ambala"],
+      "Himachal Pradesh": ["Shimla", "Manali", "Kasol", "Kullu", "Dharamshala", "Bir Billing", "Spiti", "Dalhousie", "Mandi"],
+      "Jharkhand": ["Ranchi", "Jamshedpur", "Deoghar"],
+      "Karnataka": ["Bengaluru", "Mysuru", "Coorg", "Hampi", "Gokarna"],
+      "Kerala": ["Kochi", "Munnar", "Wayanad", "Alleppey", "Thiruvananthapuram"],
+      "Madhya Pradesh": ["Bhopal", "Indore", "Khajuraho", "Pachmarhi", "Ujjain"],
+      "Maharashtra": ["Mumbai", "Pune", "Lonavala", "Mahabaleshwar", "Nashik", "Nagpur"],
+      "Manipur": ["Imphal", "Ukhrul"],
+      "Meghalaya": ["Shillong", "Cherrapunji", "Dawki"],
+      "Mizoram": ["Aizawl", "Champhai"],
+      "Nagaland": ["Kohima", "Dimapur"],
+      "Odisha": ["Bhubaneswar", "Puri", "Cuttack"],
+      "Punjab": ["Amritsar", "Ludhiana", "Jalandhar", "Patiala", "Pathankot"],
+      "Rajasthan": ["Jaipur", "Udaipur", "Jodhpur", "Jaisalmer", "Pushkar"],
+      "Sikkim": ["Gangtok", "Pelling", "Lachung"],
+      "Tamil Nadu": ["Chennai", "Ooty", "Kodaikanal", "Madurai", "Coimbatore"],
+      "Telangana": ["Hyderabad", "Warangal"],
+      "Tripura": ["Agartala"],
+      "Uttar Pradesh": ["Varanasi", "Agra", "Lucknow", "Ayodhya", "Noida"],
+      "Uttarakhand": ["Rishikesh", "Haridwar", "Nainital", "Mussoorie", "Dehradun", "Auli"],
+      "West Bengal": ["Kolkata", "Darjeeling", "Kalimpong", "Siliguri"],
+      "Chandigarh": ["Chandigarh"],
+      "Delhi": ["New Delhi"],
+      "Jammu & Kashmir": ["Srinagar", "Gulmarg", "Pahalgam", "Jammu"],
+      "Ladakh": ["Leh", "Nubra Valley", "Pangong"]
+    };
+
+    const STORAGE_KEY = "direct_india_listings_v1";
+    const TAXI_TTL_MS = 24 * 60 * 60 * 1000;
+    let currentTab = "all";
+
+    const DEFAULT_LISTINGS = [
+      {
+        id: "demo-1",
+        type: "homestay",
+        state: "Himachal Pradesh",
+        city: "Kasol",
+        title: "Parvati River View Homestay",
+        desc: "Cozy wooden rooms near river, home-cooked Himachali meals, high-speed Wi-Fi.",
+        price: "₹1,400 / night",
+        phone: "9876543210",
+        status: "Verified",
+        createdAt: Date.now()
+      },
+      {
+        id: "demo-2",
+        type: "bazaar",
+        state: "Himachal Pradesh",
+        city: "Kullu",
+        title: "Pure Kullu Handloom Woollen Shawls",
+        shopName: "Bhutti Valley Weavers",
+        productCategory: "Handloom & Woollens",
+        desc: "Direct from weavers. Handwoven sheep wool shawls and Himachali caps.",
+        price: "₹1,200 onwards",
+        phone: "9812345678",
+        status: "Verified",
+        createdAt: Date.now()
+      },
+      {
+        id: "demo-3",
+        type: "taxi",
+        state: "Himachal Pradesh",
+        city: "Manali",
+        title: "Manali → Chandigarh (Empty Return Cab)",
+        driverName: "Ramesh Thakur",
+        vehicleType: "Toyota Innova Crysta",
+        departureTime: "Today 5:30 PM",
+        desc: "Dropping passengers in Manali, returning empty to Chandigarh. Luggage space available.",
+        price: "₹3,200 full cab",
+        phone: "9800011223",
+        status: "Verified",
+        createdAt: Date.now() - 2 * 60 * 60 * 1000
+      }
+    ];
+
+    function loadListings() {
+      let data = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        data = raw ? JSON.parse(raw) : DEFAULT_LISTINGS;
+      } catch (e) {
+        data = DEFAULT_LISTINGS;
+      }
+      const now = Date.now();
+      const filtered = data.filter(item => {
+        if (item.type === "taxi" && now - item.createdAt > TAXI_TTL_MS) return false;
+        return true;
+      });
+      if (filtered.length !== data.length) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      }
+      return filtered;
+    }
+
+    function saveListings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function populateStates() {
+      const filterState = document.getElementById("filterState");
+      const stateInput = document.getElementById("stateInput");
+      const states = Object.keys(STATES_AND_CITIES).sort();
+      states.forEach(st => {
+        filterState.insertAdjacentHTML("beforeend", `<option value="${st}">${st}</option>`);
+        stateInput.insertAdjacentHTML("beforeend", `<option value="${st}">${st}</option>`);
+      });
+      stateInput.value = "Himachal Pradesh";
+    }
+
+    function onFilterStateChange() {
+      const state = document.getElementById("filterState").value;
+      const citySelect = document.getElementById("filterCity");
+      citySelect.innerHTML = `<option value="">All Cities</option>`;
+      if (state && STATES_AND_CITIES[state]) {
+        STATES_AND_CITIES[state].forEach(c => {
+          citySelect.insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`);
+        });
+      }
+      renderListings();
+    }
+
+    function populateModalCities() {
+      const state = document.getElementById("stateInput").value;
+      const cityInput = document.getElementById("cityInput");
+      if (STATES_AND_CITIES[state] && STATES_AND_CITIES[state].length > 0) {
+        cityInput.placeholder = `e.g. ${STATES_AND_CITIES[state].slice(0, 2).join(", ")}`;
+      }
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.getElementById("taxiBanner").classList.toggle("hidden", !(tab === "all" || tab === "taxi"));
+      document.getElementById("bazaarBanner").classList.toggle("hidden", tab !== "bazaar");
+      renderListings();
+    }
+
+    function getTimeLeft(createdAt) {
+      const remaining = TAXI_TTL_MS - (Date.now() - createdAt);
+      if (remaining <= 0) return "Expired";
+      const hrs = Math.floor(remaining / (1000 * 60 * 60));
+      const mins = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      return `Auto-deletes in ${hrs}h ${mins}m`;
+    }
+
+    function renderListings() {
+      const container = document.getElementById("listingsContainer");
+      const state = document.getElementById("filterState").value;
+      const city = document.getElementById("filterCity").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const items = loadListings().filter(item => {
+        if (currentTab !== "all" && item.type !== currentTab) return false;
+        if (state && item.state !== state) return false;
+        if (city && item.city.toLowerCase() !== city.toLowerCase()) return false;
+        if (q) {
+          const hay = `${item.title} ${item.desc} ${item.city} ${item.state} ${item.shopName || ""} ${item.vehicleType || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No listings found for this filter. Try clearing filters or add a new listing!</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const waMsg = encodeURIComponent(`Hi, I saw your listing "${item.title}" on Direct India. Is it available?`);
+        const extraMeta = item.type === "taxi"
+          ? `<div class="meta"><strong>${item.vehicleType || "Cab"}</strong> • ${item.driverName || "Driver"} • ${item.departureTime || ""}</div>
+             <div class="timer">${getTimeLeft(item.createdAt)}</div>`
+          : item.type === "bazaar"
+          ? `<div class="meta"><strong>${item.shopName || "Local Shop"}</strong> • ${item.productCategory || ""}</div>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="type-badge ${item.type}">${item.type === "taxi" ? "Return Taxi" : item.type}</span>
+              <span class="price">${item.price}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <div class="meta">${item.city}, ${item.state}</div>
+            ${extraMeta}
+            <p class="meta" style="color:#334155;">${item.desc}</p>
+            <div><span class="status-pending">${item.status || "Pending Verification"}</span></div>
+            <div class="card-actions">
+              <a class="call-btn" href="tel:+91${item.phone}">Call</a>
+              <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/91${item.phone}?text=${waMsg}">WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(defaultType) {
+      document.getElementById("listingType").value = defaultType || "homestay";
+      toggleTypeFields();
+      document.getElementById("listingModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("listingModal").classList.remove("open");
+    }
+
+    function toggleTypeFields() {
+      const type = document.getElementById("listingType").value;
+      document.getElementById("bazaarFields").classList.toggle("hidden", type !== "bazaar");
+      document.getElementById("taxiFields").classList.toggle("hidden", type !== "taxi");
+    }
+
+    function copyUPI() {
+      navigator.clipboard.writeText("weirdbrain420@okaxis").then(() => {
+        showToast("UPI ID copied!");
+      }).catch(() => {
+        showToast("UPI ID: weirdbrain420@okaxis");
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function submitListing(e) {
+      e.preventDefault();
+      const type = document.getElementById("listingType").value;
+      const newItem = {
+        id: "item-" + Date.now(),
+        type,
+        state: document.getElementById("stateInput").value,
+        city: document.getElementById("cityInput").value.trim(),
+        shopName: document.getElementById("shopName").value.trim(),
+        productCategory: document.getElementById("productCategory").value,
+        driverName: document.getElementById("driverName").value.trim(),
+        vehicleType: document.getElementById("vehicleType").value.trim(),
+        departureTime: document.getElementById("departureTime").value.trim(),
+        title:

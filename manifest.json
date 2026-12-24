@@ -1,0 +1,20 @@
+{
+  "name": "Direct India",
+  "short_name": "Direct India",
+  "description": "Zero Commission Homestays, Local Bazaar & 24x7 Return Taxi",
+  "id": "/Direct-india/",
+  "start_url": "/Direct-india/",
+  "scope": "/Direct-india/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct India - Zero Commission</title>
+  <meta name="description" content="Zero Commission Homestays, Local Bazaar & 24x7 Return Taxi across India. सीधी बुकिंग, कोई बिचौलिया नहीं।" />
+
+  <!-- WhatsApp / Social Media Link Preview (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Direct India - Zero Commission" />
+  <meta property="og:description" content="Homestays • Local Bazaar • 24x7 Return Taxi — पूरे भारत में सीधे ओनर से संपर्क करें, बिना किसी कमीशन के।" />
+  <meta property="og:url" content="https://suret224-droid.github.io/Direct-india/" />
+  <meta property="og:image" content="https://suret224-droid.github.io/Direct-india/icon-512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Direct India - Zero Commission" />
+  <meta name="twitter:description" content="Homestays • Local Bazaar • 24x7 Return Taxi — Zero Commission App." />
+  <meta name="twitter:image" content="https://suret224-droid.github.io/Direct-india/icon-512.png" />
+
+  <!-- PWA Tags -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #ea580c;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --danger: #dc2626;
+      --amber: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 30px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      padding: 20px 16px 28px;
+      text-align: center;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    header p { margin: 6px 0 0; font-size: 13px; opacity: 0.92; }
+
+    .share-app-btn {
+      margin-top: 12px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .share-app-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: -14px auto 0;
+      padding: 0 12px;
+    }
+
+    /* Secret Admin Bar */
+    .admin-bar {
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    }
+    .admin-bar.active { display: block; }
+    .admin-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-title { font-size: 14px; font-weight: 700; color: #38bdf8; }
+    .admin-stats {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    .admin-bar-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-chip {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-chip.on {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .admin-logout {
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .filters select, .filters input {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+    .filters select:focus, .filters input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .add-btn, .verify-top-btn {
+      flex: 1;
+      padding: 12px 10px;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .add-btn { background: var(--accent); }
+    .verify-top-btn { background: var(--blue); }
+
+    .stats-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 4px 10px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .card.verified-card {
+      border: 1.5px solid #bfdbfe;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .card-body { padding: 14px 16px 16px; }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge-verified {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .badge-taxi-timer {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #c2410c;
+      font-weight: 700;
+    }
+    .badge-expired {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--text); }
+    .route-pill {
+      display: inline-block;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin: 2px 0 6px;
+    }
+    .meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .price { font-size: 17px; font-weight: 800; color: var(--primary); margin: 8px 0 10px; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn-call, .btn-wa {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .btn-call { background: var(--primary); }
+    .btn-wa { background: var(--green); }
+
+    /* Secondary Card Footer: Share Listing & Report Fake */
+    .card-sub-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .btn-card-share, .btn-card-report {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-card-share { color: #334155; }
+    .btn-card-report { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+    /* Admin Controls inside Card */
+    .admin-card-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .admin-expiry-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+    .admin-expiry-note.expired { color: var(--amber); }
+
+    .admin-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-admin-verify, .btn-admin-renew, .btn-admin-edit, .btn-admin-delete {
+      flex: 1;
+      min-width: 78px;
+      padding: 8px 6px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-admin-verify { background: var(--blue); }
+    .btn-admin-verify.is-verified { background: #64748b; }
+    .btn-admin-renew { background: var(--primary); }
+    .btn-admin-edit { background: var(--amber); }
+    .btn-admin-delete { background: var(--danger); }
+    .btn-admin-verify:disabled, .btn-admin-renew:disabled, .btn-admin-edit:disabled, .btn-admin-delete:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box h2 { margin: 0 0 10px; font-size: 19px; }
+
+    .cat-picker-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .cat-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cat-option {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 10px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cat-option.selected {
+      border-color: var(--primary);
+      background: #ccfbf1;
+      color: var(--primary-dark);
+    }
+
+    .taxi-hint {
+      display: none;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .taxi-hint.show { display: block; }
+
+    .route-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .hidden-field { display: none !important; }
+
+    .modal-box input, .modal-box select {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+
+    .file-upload-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .file-upload-box input[type="file"] {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      margin: 0;
+    }
+    .photo-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .upi-box {
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .upi-id {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 6px 0 10px;
+      word-break: break-all;
+    }
+    .upi-pay-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: var(--blue);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 9px;
+      background: #dbeafe;
+      color: #1e40af;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-btn { background: var(--primary); color: #fff; }
+    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .cancel-btn { background: #e2e8f0; color: #334155; }
+
+    .note { font-size: 13px; color: #475569; line-height: 1.5; margin: 6px 0; }
+    .status-msg { font-size: 12px; text-align: center; margin-top: 6px; font-weight: 600; color: var(--primary); }
+    .err-msg { font-size: 12px; text-align: center; margin-top: 4px; font-weight: 600; color: var(--danger); }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="secretAdminTrigger" title="Direct India">Direct India</h1>
+    <p>Zero Commission • Homestays • Local Bazaar • 24x7 Return Taxi</p>
+    <button type="button" class="share-app-btn" id="shareAppBtn">📤 Share App</button>
+  </header>
+
+  <div class="container">
+    <!-- Secret Admin Control Bar (Visible only after Firebase Auth login) -->
+    <div class="admin-bar" id="adminBar">
+      <div class="admin-bar-top">
+        <span class="admin-title" id="adminEmailLabel">🔐 Admin Mode Active</span>
+        <button type="button" class="admin-logout" id="adminLogoutBtn">Logout</button>
+      </div>
+      <div class="admin-stats" id="adminStats">Live Listings: 0 • Active Verified: 0 • Pending/Expired: 0</div>
+      <div class="admin-bar-actions">
+        <button type="button" class="admin-chip" id="togglePendingBtn">Show Pending / Expired</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="homestay">🏠 Homestays</button>
+        <button class="tab" data-cat="bazaar">🛒 Local Bazaar</button>
+        <button class="tab" data-cat="taxi">🚕 Return Taxi</button>
+      </div>
+
+      <div class="filters">
+        <select id="stateFilter"><option value="all">All States (India)</option></select>
+        <input type="text" id="searchInput" placeholder="Search city, route, state, title or phone..." />
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="add-btn" id="openModalBtn">+ Add Listing</button>
+      <button class="verify-top-btn" id="openVerifyBtn">✓ Verified ₹500/m</button>
+    </div>
+
+    <div class="stats-line" id="countLine">Loading listings...</div>
+    <div id="listings"></div>
+  </div>
+
+  <!-- Add Listing Modal -->
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <h2>Add New Listing</h2>
+      <form id="listingForm">
+        <span class="cat-picker-label">कैटेगरी चुनें (Select Category):</span>
+        <div class="cat-picker" id="catPicker">
+          <button type="button" class="cat-option selected" data-value="homestay">🏠 Homestay</button>
+          <button type="button" class="cat-option" data-value="bazaar">🛒 Bazaar</button>
+          <button type="button" class="cat-option" data-value="taxi">🚕 Taxi</button>
+        </div>
+        <input type="hidden" id="catInput" value="homestay" />
+
+        <div class="taxi-hint" id="taxiHint">
+          🚕 ध्यान दें: ताज़ा अपडेट बनाए रखने के लिए Return Taxi लिस्टिंग (Verified होने पर भी) 24 घंटे बाद अपने-आप हट जाती है।
+        </div>
+
+        <div class="file-upload-box">
+          <span class="cat-picker-label" style="margin-bottom:4px;">📷 फ़ोटो अपलोड करें (Optional)</span>
+          <input type="file" id="photoInput" accept="image/*" />
+          <img id="photoPreview" class="photo-preview" alt="Preview" />
+        </div>
+
+        <!-- Taxi-Only From -> To Route Fields -->
+        <div id="taxiRouteFields" class="hidden-field">
+          <div class="route-row">
+            <input type="text" id="fromCityInput" placeholder="कहाँ से (Pickup City)" />
+            <input type="text" id="toCityInput" placeholder="कहाँ तक (Drop City)" />
+          </div>
+          <input type="text" id="vehicleInput" placeholder="गाड़ी का नाम (Optional: e.g. Dzire / Innova)" maxlength="60" />
+        </div>
+
+        <!-- Standard Title & City Fields (for Homestay / Bazaar) -->
+        <input type="text" id="titleInput" placeholder="Title (e.g. Mountain View Homestay)" required maxlength="150" />
+        <select id="stateInput" required></select>
+        <input type="text" id="cityInput" placeholder="City (e.g. Kasol)" required />
+        <input type="text" id="priceInput" placeholder="Price (e.g. ₹1,200 / night)" required />
+        <input type="text" id="timeInput" placeholder="Time (e.g. 24x7 Check-in)" required />
+        <input type="tel" id="phoneInput" placeholder="Phone (e.g. 8091768596)" required minlength="7" maxlength="20" />
+
+        <div class="status-msg" id="uploadStatus"></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeModalBtn">Cancel</button>
+          <button type="submit" class="save-btn" id="saveListingBtn">Save Homestay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Edit Listing Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-box">
+      <h2>✏️ Edit Listing (Admin)</h2>
+      <form id="editListingForm">
+        <input type="hidden" id="editDocId" />
+        <input type="hidden" id="editExistingImg" />
+
+        <span class="cat-picker-label">कैटेगरी (Category):</span>
+        <select id="editCatInput" required>
+          <option value="homestay">🏠 Homestay</option>
+          <option value="bazaar">🛒 Local Bazaar</option>
+          <option value="taxi">🚕 Return Taxi</option>
+        </select>
+
+        <div id="editTaxiFields" class="hidden-field">
+          <div class="route-row">
+            <input type="text" id="editFromInput" placeholder="कहाँ से (Pickup)" />
+            <input type="text" id="editToInput" placeholder="कहाँ तक (Drop)" />
+          </div>
+          <input type="text" id="editVehicleInput" placeholder="गाड़ी का नाम (Optional)" maxlength="60" />
+        </div>
+
+        <input type="text" id="editTitleInput" placeholder="Title" required maxlength="150" />
+        <select id="editStateInput" required></select>
+        <input type="text" id="editCityInput" placeholder="City" required />
+        <input type="text" id="editPriceInput" placeholder="Price" required />
+        <input type="text" id="editTimeInput" placeholder="Time" required />
+        <input type="tel" id="editPhoneInput" placeholder="Phone" required minlength="7" maxlength="20" />
+
+        <div class="file-upload-box">
+          <span class="cat-picker-label" style="margin-bottom:4px;">📷 नई फ़ोटो बदलें (Optional — खाली छोड़ने पर पुरानी फ़ोटो रहेगी)</span>
+          <input type="file" id="editPhotoInput" accept="image/*" />
+          <img id="editPhotoPreview" class="photo-preview" alt="Current Photo" />
+        </div>
+
+        <div class="status-msg" id="editStatus"></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeEditModalBtn">Cancel</button>
+          <button type="submit" class="save-btn" id="saveEditBtn">Update Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Verified Subscription UPI Modal -->
+  <div class="modal" id="verifyModal">
+    <div class="modal-box">
+      <h2>✓ Get Verified Badge</h2>
+      <p class="note">अपनी लिस्टिंग पर <strong>Verified</strong> बैज के लिए <strong>₹500 / महीना</strong> पेमेंट करें। Verified लिस्टिंग्स हमेशा <strong>सबसे ऊपर</strong> दिखती हैं। Homestay और Bazaar पर यह बैज 30 दिन बाद ऑटो-एक्सपायर होता है। <strong>Return Taxi लिस्टिंग 24 घंटे बाद अपने-आप हट जाती है।</strong></p>
+
+      <input type="text" id="verifyListingName" placeholder="आपकी लिस्टिंग का नाम या फ़ोन नंबर (Optional)" />
+
+      <div class="upi-box">
+        <div style="font-size:12px; color:#475569; font-weight:600;">UPI ID (Direct India)</div>
+        <div class="upi-id" id="upiIdText">directindia.in@axl</div>
+        <button type="button" class="copy-btn" id="copyUpiBtn">Copy UPI ID</button>
+      </div>
+
+      <a class="upi-pay-btn" id="upiPayBtn" href="upi://pay?pa=directindia.in@axl&pn=Direct%20India&am=500&cu=INR&tn=Direct%20India%20Verified%20Badge">
+        Pay ₹500 via UPI App (GPay / PhonePe / Paytm)
+      </a>
+
+      <p class="note">पेमेंट पूरा होते ही नीचे बटन दबाकर UTR/स्क्रीनशॉट WhatsApp पर भेजें—तुरंत आपकी लिस्टिंग पर <strong>✓ Verified</strong> बैज चालू कर दिया जाएगा।</p>
+
+      <a class="btn-wa" id="waProofBtn" style="display:block; margin: 10px 0;" href="https://wa.me/918091768596?text=Hello%20Direct%20India%2C%20I%20have%20paid%20%E2%82%B9500%20to%20directindia.in%40axl%20for%20Verified%20Badge.%20My%20Transaction%20ID%20is%3A%20" target="_blank">
+        Send Payment Proof on WhatsApp
+      </a>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" id="closeVerifyBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secure Firebase Admin Login Modal -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-box">
+      <h2>🔐 Secure Admin Login</h2>
+      <p class="note">अपने Firebase Admin Email और Password से लॉगिन करें।</p>
+      <form id="adminLoginForm">
+        <input type="email" id="adminEmailInput" placeholder="Admin Email" required autocomplete="username" />
+        <input type="password" id="adminPassInput" placeholder="Admin Password" required autocomplete="current-password" />
+        <div class="err-msg" id="adminLoginErr"></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeAdminModalBtn">Cancel</button>
+          <button type="submit" class="save-btn" id="adminLoginSubmitBtn">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      doc, updateDoc, deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+    const ADMIN_WA_NUMBER = "918091768596";
+
+    // Cloudinary Config
+    const CLOUDINARY_CLOUD_NAME = "Ncx4lpzq";
+    const CLOUDINARY_UPLOAD_PRESET = "Directindia_preset";
+
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyA8x7emP3KYPoebihEqrohUgeDNNVn2TN8",
+      authDomain: "directindia-da310.firebaseapp.com",
+      projectId: "directindia-da310",
+      storageBucket: "directindia-da310.firebasestorage.app",
+      messagingSenderId: "694264820847",
+      appId: "1:694264820847:web:e168b271bc62f6c580099a",
+      measurementId: "G-RBR7R5DSH2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const listingsRef = collection(db, "listings");
+
+    const allIndiaStates = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+      "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
+      "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+      "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+      "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+      "Uttar Pradesh", "Uttarakhand", "West Bengal",
+      "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+      "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ];
+
+    const defaultListings = [
+      { id: "d1", isDefault: true, category: "homestay", title: "Himalayan View Homestay", state: "Himachal Pradesh", city: "Kasol", price: "₹1,200 / night", time: "24x7 Check-in", phone: "8091768596", verified: true, imageUrl: "", createdAt: 3 },
+      { id: "d2", isDefault: true, category: "bazaar", title: "Fresh Apple & Honey Bazaar", state: "Himachal Pradesh", city: "Kullu", price: "₹350 / kg", time: "8 AM - 8 PM", phone: "8091768596", verified: true, imageUrl: "", createdAt: 2 },
+      { id: "d3", isDefault: true, category: "taxi", title: "Manali → Chandigarh (Dzire)", fromCity: "Manali", toCity: "Chandigarh", vehicle: "Dzire", state: "Himachal Pradesh", city: "Manali", price: "₹2,500 (One Way)", time: "24x7 Available", phone: "8091768596", verified: true, imageUrl: "", createdAt: 1 }
+    ];
+
+    let allListings = [...defaultListings];
+    let activeCategory = "all";
+    let isAdmin = false;
+    let currentAdminEmail = "";
+    let showPendingOnly = false;
+    const autoDeletingTaxiIds = new Set();
+
+    const stateFilter = document.getElementById("stateFilter");
+    const stateInput = document.getElementById("stateInput");
+    const searchInput = document.getElementById("searchInput");
+    const listingsContainer = document.getElementById("listings");
+    const countLine = document.getElementById("countLine");
+    const addModal = document.getElementById("addModal");
+    const editModal = document.getElementById("editModal");
+    const verifyModal = document.getElementById("verifyModal");
+    const verifyListingName = document.getElementById("verifyListingName");
+    const waProofBtn = document.getElementById("waProofBtn");
+    const taxiHint = document.getElementById("taxiHint");
+
+    const adminBar = document.getElementById("adminBar");
+    const adminEmailLabel = document.getElementById("adminEmailLabel");
+    const adminStats = document.getElementById("adminStats");
+    const togglePendingBtn = document.getElementById("togglePendingBtn");
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const adminEmailInput = document.getElementById("adminEmailInput");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminLoginErr = document.getElementById("adminLoginErr");
+    const adminLoginSubmitBtn = document.getElementById("adminLoginSubmitBtn");
+
+    // Add form refs
+    const catInput = document.getElementById("catInput");
+    const taxiRouteFields = document.getElementById("taxiRouteFields");
+    const fromCityInput = document.getElementById("fromCityInput");
+    const toCityInput = document.getElementById("toCityInput");
+    const vehicleInput = document.getElementById("vehicleInput");
+    const titleInput = document.getElementById("titleInput");
+    const cityInput = document.getElementById("cityInput");
+    const priceInput = document.getElementById("priceInput");
+    const timeInput = document.getElementById("timeInput");
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const saveListingBtn = document.getElementById("saveListingBtn");
+    const uploadStatus = document.getElementById("uploadStatus");
+
+    // Edit form refs
+    const editDocId = document.getElementById("editDocId");
+    const editExistingImg = document.getElementById("editExistingImg");
+    const editCatInput = document.getElementById("editCatInput");
+    const editTaxiFields = document.getElementById("editTaxiFields");
+    const editFromInput = document.getElementById("editFromInput");
+    const editToInput = document.getElementById("editToInput");
+    const editVehicleInput = document.getElementById("editVehicleInput");
+    const editTitleInput = document.getElementById("editTitleInput");
+    const editStateInput = document.getElementById("editStateInput");
+    const editCityInput = document.getElementById("editCityInput");
+    const editPriceInput = document.getElementById("editPriceInput");
+    const editTimeInput = document.getElementById("editTimeInput");
+    const editPhoneInput = document.getElementById("editPhoneInput");
+    const editPhotoInput = document.getElementById("editPhotoInput");
+    const editPhotoPreview = document.getElementById("editPhotoPreview");
+    const editStatus = document.getElementById("editStatus");
+    const saveEditBtn = document.getElementById("saveEditBtn");
+
+    const catConfig = {
+      homestay: { title: "Title (e.g. Mountain View Homestay)", price: "Price (e.g. ₹1,200 / night)", time: "Time (e.g. 24x7 Check-in)", btn: "Save Homestay" },
+      bazaar: { title: "Item / Shop Name (e.g. Fresh Apple Bazaar)", price: "Price (e.g. ₹350 / kg)", time: "Timing (e.g. 8 AM - 8 PM)", btn: "Save Bazaar Item" },
+      taxi: { title: "Route", price: "Fare (e.g. ₹2,500 One Way)", time: "Departure Time (e.g. Available Now / 6 AM)", btn: "Save Taxi (24h)" }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatWaNumber(phone) {
+      let digits = String(phone || "").replace(/\D/g, "").replace(/^0+/, "");
+      if (digits.length === 10) return "91" + digits;
+      return digits;
+    }
+
+    function buildTaxiTitle(fromCity, toCity, vehicle) {
+      const base = `${fromCity} → ${toCity}`;
+      const full = vehicle ? `${base} (${vehicle})` : base;
+      return full.slice(0, 150);
+    }
+
+    // 24-Hour Return Taxi Auto-Expiry Check (applies to ALL taxis, including Verified)
+    function isTaxiExpired(item) {
+      if (item.isDefault) return false;
+      if (item.category !== "taxi") return false;
+      const created = Number(item.createdAt || 0);
+      if (!created) return false;
+      return (Date.now() - created) >= TWENTY_FOUR_HOURS_MS;
+    }
+
+    function getTaxiRemainingText(item) {
+      if (item.isDefault || item.category !== "taxi") return "";
+      const created = Number(item.createdAt || 0);
+      if (!created) return "";
+      const leftMs = TWENTY_FOUR_HOURS_MS - (Date.now() - created);
+      if (leftMs <= 0) return "";
+      const totalMins = Math.ceil(leftMs / (60 * 1000));
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      if (hrs > 0) return `⏳ ${hrs}h ${mins}m में ऑटो-डिलीट`;
+      return `⏳ ${mins}m में ऑटो-डिलीट`;
+    }
+
+    // Auto-delete expired Return Taxis from Firestore when Admin is logged in
+    async function cleanupExpiredTaxis() {
+      if (!isAdmin) return;
+      const expiredTaxis = allListings.filter(item => isTaxiExpired(item) && !autoDeletingTaxiIds.has(item.id));
+      for (const item of expiredTaxis) {
+        autoDeletingTaxiIds.add(item.id);
+        try {
+          await deleteDoc(doc(db, "listings", item.id));
+        } catch (err) {
+          console.error("Auto-delete taxi error:", item.id, err);
+          autoDeletingTaxiIds.delete(item.id);
+        }
+      }
+    }
+
+    // Share App Button (Native Share + WhatsApp fallback)
+    document.getElementById("shareAppBtn").addEventListener("click", async () => {
+      const shareUrl = window.location.origin + window.location.pathname;
+      const shareText = "Direct India - Zero Commission App! Homestays, Local Bazaar और 24x7 Return Taxi सीधे ओनर से बुक करें:";
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Direct India - Zero Commission",
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`, "_blank");
+    });
+
+    // Share Individual Listing
+    async function shareSingleListing(item) {
+      const appUrl = window.location.origin + window.location.pathname;
+      const routeOrLoc = (item.category === "taxi" && item.fromCity && item.toCity)
+        ? `🚕 रूट: ${item.fromCity} → ${item.toCity} (${item.state})`
+        : `📍 लोकेशन: ${item.city}, ${item.state}`;
+      const shareText = `Direct India (Zero Commission)\n${item.title}\n${routeOrLoc}\n💰 प्राइस: ${item.price}\n🕒 समय: ${item.time}\nसीधा कॉल/WhatsApp करने के लिए ऐप खोलें:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${item.title} - Direct India`,
+            text: shareText,
+            url: appUrl
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + appUrl)}`, "_blank");
+    }
+
+    // 30-Day Auto-Cancel / Auto-Expiry Check for Verified Badge
+    function isListingVerified(item) {
+      if (!item.verified) return false;
+      if (isTaxiExpired(item)) return false;
+      if (item.verifiedUntil && Number(item.verifiedUntil) <= Date.now()) {
+        return false;
+      }
+      return true;
+    }
+
+    function isVerificationExpired(item) {
+      return Boolean(item.verified && item.verifiedUntil && Number(item.verifiedUntil) <= Date.now());
+    }
+
+    function getRemainingDays(item) {
+      if (!item.verifiedUntil) return null;
+      const diff = Number(item.verifiedUntil) - Date.now();
+      if (diff <= 0) return 0;
+      return Math.ceil(diff / (24 * 60 * 60 * 1000));
+    }
+
+    function updateWaProofLink() {
+      const listingNote = verifyListingName.value.trim();
+      const msg = listingNote
+        ? `Hello Direct India, I have paid ₹500 to directindia.in@axl for Verified Badge. Listing/Phone: ${listingNote}. Transaction ID: `
+        : `Hello Direct India, I have paid ₹500 to directindia.in@axl for Verified Badge. My Transaction ID is: `;
+      waProofBtn.href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+    verifyListingName.addEventListener("input", updateWaProofLink);
+
+    function updateAdminUI() {
+      if (isAdmin) {
+        adminBar.classList.add("active");
+        adminEmailLabel.textContent = currentAdminEmail ? `🔐 Admin: ${currentAdminEmail}` : "🔐 Admin Mode Active";
+        const liveItems = allListings.filter(i => !i.isDefault && !isTaxiExpired(i));
+        const verifiedCount = liveItems.filter(i => isListingVerified(i)).length;
+        const pendingCount = liveItems.length - verifiedCount;
+        adminStats.textContent = `Live: ${liveItems.length} • Active Verified: ${verifiedCount} • Pending/Expired: ${pendingCount}`;
+        togglePendingBtn.classList.toggle("on", showPendingOnly);
+        togglePendingBtn.textContent = showPendingOnly ? "Showing Pending / Expired ✓" : "Show Pending / Expired";
+      } else {
+        adminBar.classList.remove("active");
+        showPendingOnly = false;
+      }
+    }
+
+    // Track real Firebase Auth session
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        isAdmin = true;
+        currentAdminEmail = user.email || "";
+        cleanupExpiredTaxis();
+      } else {
+        isAdmin = false;
+        currentAdminEmail = "";
+        showPendingOnly = false;
+      }
+      updateAdminUI();
+      renderListings();
+    });
+
+    // Secret 5-Tap Trigger on Header Title
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        if (isAdmin) {
+          alert("Admin Mode पहले से चालू है!");
+        } else {
+          adminEmailInput.value = "";
+          adminPassInput.value = "";
+          adminLoginErr.textContent = "";
+          adminLoginModal.classList.add("open");
+          setTimeout(() => adminEmailInput.focus(), 100);
+        }
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      }
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      adminLoginErr.textContent = "";
+      adminLoginSubmitBtn.disabled = true;
+      adminLoginSubmitBtn.textContent = "Checking...";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          adminEmailInput.value.trim(),
+          adminPassInput.value
+        );
+        adminLoginModal.classList.remove("open");
+      } catch (err) {
+        console.error("Auth error:", err);
+        adminLoginErr.textContent = "ईमेल या पासवर्ड गलत है, या Firebase Authentication चालू नहीं है।";
+      } finally {
+        adminLoginSubmitBtn.disabled = false;
+        adminLoginSubmitBtn.textContent = "Login";
+      }
+    });
+
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
+      adminLoginModal.classList.remove("open");
+    });
+    adminLoginModal.addEventListener("click", (e) => {
+      if (e.target === adminLoginModal) adminLoginModal.classList.remove("open");
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.error("Logout error:", err);
+      }
+    });
+
+    togglePendingBtn.addEventListener("click", () => {
+      showPendingOnly = !showPendingOnly;
+      updateAdminUI();
+      renderListings();
+    });
+
+    // Toggle Add Listing fields based on category (From -> To for Taxi)
+    function selectCategoryOption(val) {
+      document.querySelectorAll("#catPicker .cat-option").forEach(b => {
+        b.classList.toggle("selected", b.dataset.value === val);
+      });
+      catInput.value = val;
+      priceInput.placeholder = catConfig[val].price;
+      timeInput.placeholder = catConfig[val].time;
+      saveListingBtn.textContent = catConfig[val].btn;
+      taxiHint.classList.toggle("show", val === "taxi");
+
+      const isTaxi = val === "taxi";
+      taxiRouteFields.classList.toggle("hidden-field", !isTaxi);
+      fromCityInput.required = isTaxi;
+      toCityInput.required = isTaxi;
+
+      titleInput.classList.toggle("hidden-field", isTaxi);
+      titleInput.required = !isTaxi;
+      cityInput.classList.toggle("hidden-field", isTaxi);
+      cityInput.required = !isTaxi;
+      if (!isTaxi) titleInput.placeholder = catConfig[val].title;
+    }
+
+    document.querySelectorAll("#catPicker .cat-option").forEach(btn => {
+      btn.addEventListener("click", () => selectCategoryOption(btn.dataset.value));
+    });
+
+    // Toggle Edit Modal fields based on category
+    function toggleEditTaxiFields() {
+      const isTaxi = editCatInput.value === "taxi";
+      editTaxiFields.classList.toggle("hidden-field", !isTaxi);
+      editFromInput.required = isTaxi;
+      editToInput.required = isTaxi;
+
+      editTitleInput.classList.toggle("hidden-field", isTaxi);
+      editTitleInput.required = !isTaxi;
+      editCityInput.classList.toggle("hidden-field", isTaxi);
+      editCityInput.required = !isTaxi;
+    }
+    editCatInput.addEventListener("change", toggleEditTaxiFields);
+
+    function openEditModal(item) {
+      editDocId.value = item.id;
+      editExistingImg.value = item.imageUrl || "";
+      editCatInput.value = item.category || "homestay";
+      editTitleInput.value = item.title || "";
+      editFromInput.value = item.fromCity || item.city || "";
+      editToInput.value = item.toCity || "";
+      editVehicleInput.value = item.vehicle || "";
+      editStateInput.value = item.state || "";
+      editCityInput.value = item.city || "";
+      editPriceInput.value = item.price || "";
+      editTimeInput.value = item.time || "";
+      editPhoneInput.value = item.phone || "";
+      editPhotoInput.value = "";
+      editStatus.textContent = "";
+
+      if (item.imageUrl && /^https?:\/\//i.test(item.imageUrl)) {
+        editPhotoPreview.src = item.imageUrl;
+        editPhotoPreview.style.display = "block";
+      } else {
+        editPhotoPreview.style.display = "none";
+      }
+
+      toggleEditTaxiFields();
+      editModal.classList.add("open");
+    }
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (file) {
+        photoPreview.src = URL.createObjectURL(file);
+        photoPreview.style.display = "block";
+      } else {
+        photoPreview.style.display = "none";
+      }
+    });
+
+    editPhotoInput.addEventListener("change", () => {
+      const file = editPhotoInput.files[0];
+      if (file) {
+        editPhotoPreview.src = URL.createObjectURL(file);
+        editPhotoPreview.style.display = "block";
+      }
+    });
+
+    function populateStates() {
+      const currentVal = stateFilter.value;
+      const optionsHtml = allIndiaStates.map(s => `<option value="${s}">${s}</option>`).join("");
+      stateFilter.innerHTML = '<option value="all">All States (India)</option>' + optionsHtml;
+      stateInput.innerHTML = '<option value="" disabled selected>Select State / UT</option>' + optionsHtml;
+      editStateInput.innerHTML = '<option value="" disabled>Select State / UT</option>' + optionsHtml;
+      if (allIndiaStates.includes(currentVal)) stateFilter.value = currentVal;
+    }
+
+    function renderListings() {
+      const selectedState = stateFilter.value;
+      const queryText = searchInput.value.toLowerCase().trim();
+
+      const filtered = allListings.filter(item => {
+        if (isTaxiExpired(item)) return false;
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchState = selectedState === "all" || item.state === selectedState;
+        const matchPending = !isAdmin || !showPendingOnly || !isListingVerified(item);
+        const matchSearch = !queryText ||
+          (item.title || "").toLowerCase().includes(queryText) ||
+          (item.city || "").toLowerCase().includes(queryText) ||
+          (item.fromCity || "").toLowerCase().includes(queryText) ||
+          (item.toCity || "").toLowerCase().includes(queryText) ||
+          (item.vehicle || "").toLowerCase().includes(queryText) ||
+          (item.state || "").toLowerCase().includes(queryText) ||
+          String(item.phone || "").includes(queryText);
+        return matchCat && matchState && matchPending && matchSearch;
+      });
+
+      // Priority Ranking: Active Verified listings ALWAYS appear on top, then newest first
+      filtered.sort((a, b) => {
+        const aVer = isListingVerified(a) ? 1 : 0;
+        const bVer = isListingVerified(b) ? 1 : 0;
+        if (bVer !== aVer) return bVer - aVer;
+        return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+      });
+
+      countLine.textContent = `Showing ${filtered.length} listing${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        listingsContainer.innerHTML = '<div class="empty">इस फ़िल्टर में अभी कोई सक्रिय लिस्टिंग नहीं है। <strong>+ Add Listing</strong> पर क्लिक करके नई लिस्टिंग जोड़ें!</div>';
+        return;
+      }
+
+      listingsContainer.innerHTML = filtered.map(item => {
+        const cleanPhone = String(item.phone || "").replace(/\D/g, "");
+        const waPhone = formatWaNumber(item.phone);
+        const safeUrl = (item.imageUrl && /^https?:\/\//i.test(item.imageUrl)) ? escapeHtml(item.imageUrl) : "";
+        const imgHtml = safeUrl ? `<img class="card-img" src="${safeUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />` : "";
+
+        const activeVerified = isListingVerified(item);
+        const expired = isVerificationExpired(item);
+        const daysLeft = getRemainingDays(item);
+        const taxiTimerText = getTaxiRemainingText(item);
+
+        // Pre-filled Direct India WhatsApp inquiry message
+        const waInquiry = `नमस्ते, मैंने Direct India ऐप पर आपका "${item.title}" (${item.city}, ${item.state}) देखा। क्या यह उपलब्ध है?`;
+        const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(waInquiry)}`;
+
+        // Pre-filled Report Fake message to Admin WhatsApp
+        const reportMsg = `🚩 Direct India Report: मुझे यह लिस्टिंग संदिग्ध/फ़ेक लग रही है — "${item.title}" (${item.city}, ${item.state}), Phone: ${item.phone}, ID: ${item.id}. कारण: `;
+        const reportHref = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(reportMsg)}`;
+
+        const routeBadgeHtml = (item.category === "taxi" && item.fromCity && item.toCity)
+          ? `<div class="route-pill">🚕 ${escapeHtml(item.fromCity)} ➔ ${escapeHtml(item.toCity)}</div>`
+          : "";
+
+        let adminControlsHtml = "";
+        if (isAdmin) {
+          if (item.isDefault) {
+            adminControlsHtml = `<div class="admin-card-box"><span class="meta">Sample listing (पहली असली लिस्टिंग जुड़ते ही अपने-आप हट जाएगी)</span></div>`;
+          } else if (item.category === "taxi") {
+            const taxiAdminNote = activeVerified
+              ? `🚕 Verified Taxi — ${taxiTimerText || "24 घंटे में ऑटो-डिलीट"} (30 दिन नहीं रुकेगी)`
+              : `🚕 Return Taxi — ${taxiTimerText || "24 घंटे में ऑटो-डिलीट"}`;
+            adminControlsHtml = `
+              <div class="admin-card-box">
+                <div class="admin-expiry-note">${taxiAdminNote}</div>
+                <div class="admin-card-actions">
+                  ${activeVerified
+                    ? `<button type="button" class="btn-admin-verify is-verified" data-action="remove-verify" data-id="${escapeHtml(item.id)}">✕ Unverify</button>`
+                    : `<button type="button" class="btn-admin-verify" data-action="approve-taxi" data-id="${escapeHtml(item.id)}">✓ Verify (24h)</button>`
+                  }
+                  <button type="button" class="btn-admin-edit" data-action="edit" data-id="${escapeHtml(item.id)}">
+                    ✏️ Edit
+                  </button>
+                  <button type="button" class="btn-admin-delete" data-action="delete" data-id="${escapeHtml(item.id)}">
+                    🗑 Delete
+                  </button>
+                </div>
+              </div>
+            `;
+          } else if (activeVerified) {
+            const expiryText = daysLeft !== null
+              ? `⏳ Verified Active — ${daysLeft} दिन बाकी (ऑटो एक्सपायर)`
+              : `✓ Verified Active (बिना टाइमर — Renew दबाकर 30 दिन सेट करें)`;
+            adminControlsHtml = `
+              <div class="admin-card-box">
+                <div class="admin-expiry-note">${expiryText}</div>
+                <div class="admin-card-actions">
+                  <button type="button" class="btn-admin-renew" data-action="renew-30" data-id="${escapeHtml(item.id)}" data-until="${escapeHtml(item.verifiedUntil || 0)}">
+                    🔄 +30d
+                  </button>
+                  <button type="button" class="btn-admin-edit" data-action="edit" data-id="${escapeHtml(item.id)}">
+                    ✏️ Edit
+                  </button>
+                  <button type="button" class="btn-admin-verify is-verified" data-action="remove-verify" data-id="${escapeHtml(item.id)}">
+                    ✕ Unverify
+                  </button>
+                  <button type="button" class="btn-admin-delete" data-action="delete" data-id="${escapeHtml(item.id)}">
+                    🗑 Delete
+                  </button>
+                </div>
+              </div>
+            `;
+          } else {
+            const expiredLine = expired
+              ? `<div class="admin-expiry-note expired">⏰ 1 महीना पूरा — Verified बैज ऑटो कैंसिल हो चुका है</div>`
+              : "";
+            adminControlsHtml = `
+              <div class="admin-card-box">
+                ${expiredLine}
+                <div class="admin-card-actions">
+                  <button type="button" class="btn-admin-verify" data-action="approve-30" data-id="${escapeHtml(item.id)}">
+                    ✓ Approve (30d)
+                  </button>
+                  <button type="button" class="btn-admin-edit" data-action="edit" data-id="${escapeHtml(item.id)}">
+                    ✏️ Edit
+                  </button>
+                  <button type="button" class="btn-admin-delete" data-action="delete" data-id="${escapeHtml(item.id)}">
+                    🗑 Delete
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div class="card ${activeVerified ? "verified-card" : ""}">
+            ${imgHtml}
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge">${escapeHtml(item.category)}</span>
+                ${activeVerified ? '<span class="badge-verified">✓ Verified</span>' : ''}
+                ${taxiTimerText ? `<span class="badge-taxi-timer">${taxiTimerText}</span>` : ''}
+                ${isAdmin && expired && item.category !== "taxi" ? '<span class="badge-expired">Expired</span>' : ''}
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              ${routeBadgeHtml}
+              <div class="meta">📍 ${escapeHtml(item.city)}, ${escapeHtml(item.state)}</div>
+              <div class="meta">🕒 ${escapeHtml(item.time)}</div>
+              <div class="price">${escapeHtml(item.price)}</div>
+              <div class="actions">
+                <a class="btn-call" href="tel:${cleanPhone}">Call Now</a>
+                <a class="btn-wa" href="${waHref}" target="_blank">WhatsApp</a>
+              </div>
+              <div class="card-sub-actions">
+                <button type="button" class="btn-card-share" data-action="share-listing" data-id="${escapeHtml(item.id)}">📤 Share Listing</button>
+                <a class="btn-card-report" href="${reportHref}" target="_blank">🚩 Report Fake</a>
+              </div>
+              ${adminControlsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Card Button Actions (Share for everyone + Edit/Verify/Renew/Delete for Admin)
+    listingsContainer.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const docId = btn.dataset.id;
+
+      if (action === "share-listing") {
+        const item = allListings.find(i => i.id === docId);
+        if (item) shareSingleListing(item);
+        return;
+      }
+
+      if (!isAdmin) return;
+
+      if (action === "edit") {
+        const item = allListings.find(i => i.id === docId);
+        if (item && !item.isDefault) openEditModal(item);
+      } else if (action === "approve-30") {
+        btn.disabled = true;
+        btn.textContent = "Activating...";
+        try {
+          await updateDoc(doc(db, "listings", docId), {
+            verified: true,
+            verifiedAt: Date.now(),
+            verifiedUntil: Date.now() + THIRTY_DAYS_MS
+          });
+        } catch (err) {
+          console.error("Approve error:", err);
+          alert("अनुमति नहीं मिली! कृपया चेक करें कि Firestore Rules में आपका सही Admin UID जुड़ा है।");
+          btn.disabled = false;
+        }
+      } else if (action === "approve-taxi") {
+        btn.disabled = true;
+        btn.textContent = "Activating...";
+        const item = allListings.find(i => i.id === docId);
+        const created = Number((item && item.createdAt) || Date.now());
+        try {
+          await updateDoc(doc(db, "listings", docId), {
+            verified: true,
+            verifiedAt: Date.now(),
+            verifiedUntil: created + TWENTY_FOUR_HOURS_MS
+          });
+        } catch (err) {
+          console.error("Approve taxi error:", err);
+          alert("अनुमति नहीं मिली! कृपया चेक करें कि Firestore Rules में आपका सही Admin UID जुड़ा है।");
+          btn.disabled = false;
+        }
+      } else if (action === "renew-30") {
+        btn.disabled = true;
+        btn.textContent = "Renewing...";
+        const currentUntil = Number(btn.dataset.until || 0);
+        const baseTime = currentUntil > Date.now() ? currentUntil : Date.now();
+        try {
+          await updateDoc(doc(db, "listings", docId), {
+            verified: true,
+            verifiedUntil: baseTime + THIRTY_DAYS_MS
+          });
+        } catch (err) {
+          console.error("Renew error:", err);
+          alert("रिन्यू करने में समस्या आई। कृपया इंटरनेट या Firestore Rules चेक करें।");
+          btn.disabled = false;
+        }
+      } else if (action === "remove-verify") {
+        btn.disabled = true;
+        btn.textContent = "Removing...";
+        try {
+          await updateDoc(doc(db, "listings", docId), {
+            verified: false,
+            verifiedUntil: null
+          });
+        } catch (err) {
+          console.error("Remove verify error:", err);
+          alert("अपडेट करने में समस्या आई।");
+          btn.disabled = false;
+        }
+      } else if (action === "delete") {
+        if (!confirm("क्या आप सच में इस लिस्टिंग को हमेशा के लिए डिलीट करना चाहते हैं?")) return;
+        btn.disabled = true;
+        btn.textContent = "Deleting...";
+        try {
+          await deleteDoc(doc(db, "listings", docId));
+        } catch (err) {
+          console.error("Delete error:", err);
+          alert("अनुमति नहीं मिली! कृपया चेक करें कि Firestore Rules में आपका सही Admin UID जुड़ा है।");
+          btn.disabled = false;
+        }
+      }
+    });
+
+    // Save Edited Listing (Admin)
+    document.getElementById("editListingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      saveEditBtn.disabled = true;
+      editStatus.textContent = "Updating listing...";
+
+      try {
+        let imageUrl = editExistingImg.value;
+        const newFile = editPhotoInput.files[0];
+        if (newFile) {
+          editStatus.textContent = "Uploading new photo...";
+          imageUrl = await uploadToCloudinary(newFile);
+        }
+
+        const cat = editCatInput.value;
+        let finalTitle = editTitleInput.value.trim();
+        let finalCity = editCityInput.value.trim();
+        let fromVal = "";
+        let toVal = "";
+        let vehicleVal = "";
+
+        if (cat === "taxi") {
+          fromVal = editFromInput.value.trim();
+          toVal = editToInput.value.trim();
+          vehicleVal = editVehicleInput.value.trim();
+          finalTitle = buildTaxiTitle(fromVal, toVal, vehicleVal);
+          finalCity = fromVal;
+        }
+
+        await updateDoc(doc(db, "listings", editDocId.value), {
+          category: cat,
+          title: finalTitle,
+          fromCity: fromVal,
+          toCity: toVal,
+          vehicle: vehicleVal,
+          state: editStateInput.value,
+          city: finalCity,
+          price: editPriceInput.value.trim(),
+          time: editTimeInput.value.trim(),
+          phone: editPhoneInput.value.trim(),
+          imageUrl: imageUrl
+        });
+
+        editStatus.textContent = "";
+        editModal.classList.remove("open");
+      } catch (err) {
+        console.error("Edit update error:", err);
+        editStatus.textContent = "Error: अपडेट करने में समस्या आई।";
+      } finally {
+        saveEditBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("closeEditModalBtn").addEventListener("click", () => editModal.classList.remove("open"));
+    editModal.addEventListener("click", (e) => {
+      if (e.target === editModal) editModal.classList.remove("open");
+    });
+
+    // Real-time listener from Firebase Firestore
+    const q = query(listingsRef, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      const liveItems = [];
+      snapshot.forEach((docSnap) => {
+        liveItems.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      allListings = liveItems.length > 0 ? liveItems : defaultListings;
+      cleanupExpiredTaxis();
+      updateAdminUI();
+      renderListings();
+    }, (error) => {
+      console.error("Firestore error:", error);
+      allListings = defaultListings;
+      updateAdminUI();
+      renderListings();
+    });
+
+    // Refresh taxi countdowns & auto-hide/delete every 60 seconds
+    setInterval(() => {
+      cleanupExpiredTaxis();
+      updateAdminUI();
+      renderListings();
+    }, 60 * 1000);
+
+    // Upload image to Cloudinary
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        method: "POST",
+        body: formData
+      });
+      if (!res.ok) throw new Error("Cloudinary upload failed");
+      const data = await res.json();
+      return data.secure_url;
+    }
+
+    document.querySelectorAll("#categoryTabs .tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderListings();
+      });
+    });
+
+    stateFilter.addEventListener("change", renderListings);
+    searchInput.addEventListener("input", renderListings);
+
+    document.getElementById("openModalBtn").addEventListener("click", () => addModal.classList.add("open"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    addModal.addEventListener("click", (e) => {
+      if (e.target === addModal) addModal.classList.remove("open");
+    });
+
+    document.getElementById("openVerifyBtn").addEventListener("click", () => {
+      updateWaProofLink();
+      verifyModal.classList.add("open");
+    });
+    document.getElementById("closeVerifyBtn").addEventListener("click", () => verifyModal.classList.remove("open"));
+    verifyModal.addEventListener("click", (e) => {
+      if (e.target === verifyModal) verifyModal.classList.remove("open");
+    });
+
+    document.getElementById("copyUpiBtn").addEventListener("click", () => {
+      const upiId = document.getElementById("upiIdText").textContent.trim();
+      const copyBtn = document.getElementById("copyUpiBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upiId).then(() => {
+          copyBtn.textContent = "Copied! ✓";
+          setTimeout(() => copyBtn.textContent = "Copy UPI ID", 2000);
+        });
+      } else {
+        alert("UPI ID: " + upiId);
+      }
+    });
+
+    document.getElementById("listingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      saveListingBtn.disabled = true;
+      uploadStatus.textContent = "Saving listing...";
+
+      try {
+        let imageUrl = "";
+        const file = photoInput.files[0];
+        if (file) {
+          uploadStatus.textContent = "Uploading photo to Cloudinary...";
+          imageUrl = await uploadToCloudinary(file);
+        }
+
+        const cat = catInput.value;
+        let finalTitle = titleInput.value.trim();
+        let finalCity = cityInput.value.trim();
+        let fromVal = "";
+        let toVal = "";
+        let vehicleVal = "";
+
+        if (cat === "taxi") {
+          fromVal = fromCityInput.value.trim();
+          toVal = toCityInput.value.trim();
+          vehicleVal = vehicleInput.value.trim();
+          finalTitle = buildTaxiTitle(fromVal, toVal, vehicleVal);
+          finalCity = fromVal;
+        }
+
+        uploadStatus.textContent = "Saving to Direct India...";
+        await addDoc(listingsRef, {
+          category: cat,
+          title: finalTitle,
+          fromCity: fromVal,
+          toCity: toVal,
+          vehicle: vehicleVal,
+          state: stateInput.value,
+          city: finalCity,
+          price: priceInput.value.trim(),
+          time: timeInput.value.trim(),
+          phone: document.getElementById("phoneInput").value.trim(),
+          imageUrl: imageUrl,
+          verified: false,
+          verifiedUntil: null,
+          createdAt: Date.now()
+        });
+
+        e.target.reset();
+        selectCategoryOption("homestay");
+        photoPreview.style.display = "none";
+        uploadStatus.textContent = "";
+        addModal.classList.remove("open");
+      } catch (err) {
+        console.error(err);
+        uploadStatus.textContent = "Error: कृपया सभी फ़ील्ड सही भरें और इंटरनेट चेक करें।";
+      } finally {
+        saveListingBtn.disabled = false;
+      }
+    });
+
+    // Register Service Worker for PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.log("SW registration failed:", err);
+        });
+      });
+    }
+
+    populateStates();
+    selectCategoryOption("homestay");
+    updateAdminUI();
+    renderListings();
+  </script>
+</body>
+</html>

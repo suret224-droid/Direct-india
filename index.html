@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct India - Zero Commission</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #ea580c;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 30px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      padding: 20px 16px 26px;
+      text-align: center;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.3px;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    header p { margin: 6px 0 0; font-size: 13px; opacity: 0.92; }
+
+    .container {
+      max-width: 780px;
+      margin: -14px auto 0;
+      padding: 0 12px;
+    }
+
+    /* Secret Admin Bar */
+    .admin-bar {
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    }
+    .admin-bar.active { display: block; }
+    .admin-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-title { font-size: 14px; font-weight: 700; color: #38bdf8; }
+    .admin-stats {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    .admin-bar-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-chip {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-chip.on {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .admin-logout {
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .filters select, .filters input {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+    .filters select:focus, .filters input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .add-btn, .verify-top-btn {
+      flex: 1;
+      padding: 12px 10px;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .add-btn { background: var(--accent); }
+    .verify-top-btn { background: var(--blue); }
+
+    .stats-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 4px 10px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .card-body { padding: 14px 16px 16px; }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge-verified {
+      display: inline-block;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--text); }
+    .meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .price { font-size: 17px; font-weight: 800; color: var(--primary); margin: 8px 0 10px; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn-call, .btn-wa {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .btn-call { background: var(--primary); }
+    .btn-wa { background: var(--green); }
+
+    /* Admin Controls inside Card */
+    .admin-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-admin-verify, .btn-admin-delete {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-admin-verify { background: var(--blue); }
+    .btn-admin-verify.is-verified { background: #64748b; }
+    .btn-admin-delete { background: var(--danger); }
+    .btn-admin-verify:disabled, .btn-admin-delete:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box h2 { margin: 0 0 10px; font-size: 19px; }
+
+    .cat-picker-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .cat-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cat-option {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 10px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cat-option.selected {
+      border-color: var(--primary);
+      background: #ccfbf1;
+      color: var(--primary-dark);
+    }
+
+    .modal-box input, .modal-box select {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+
+    .file-upload-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .file-upload-box input[type="file"] {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      margin: 0;
+    }
+    .photo-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .upi-box {
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .upi-id {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 6px 0 10px;
+      word-break: break-all;
+    }
+    .upi-pay-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: var(--blue);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 9px;
+      background: #dbeafe;
+      color: #1e40af;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-btn { background: var(--primary); color: #fff; }
+    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .cancel-btn { background: #e2e8f0; color: #334155; }
+
+    .note { font-size: 13px; color: #475569; line-height: 1.5; margin: 6px 0; }
+    .status-msg { font-size: 12px; text-align: center; margin-top: 6px; font-weight: 600; color: var(--primary); }
+    .err-msg { font-size: 12px; text-align: center; margin-top: 4px; font-weight: 600; color: var(--danger); }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="secretAdminTrigger" title="Direct India">Direct India</h1>
+    <p>Zero Commission • Homestays • Local Bazaar • 24x7 Return Taxi</p>
+  </header>
+
+  <div class="container">
+    <!-- Secret Admin Control Bar (Visible only after Firebase Auth login) -->
+    <div class="admin-bar" id="adminBar">
+      <div class="admin-bar-top">
+        <span class="admin-title" id="adminEmailLabel">🔐 Admin Mode Active</span>
+        <button type="button" class="admin-logout" id="adminLogoutBtn">Logout</button>
+      </div>
+      <div class="admin-stats" id="adminStats">Live Listings: 0 • Verified: 0 • Pending: 0</div>
+      <div class="admin-bar-actions">
+        <button type="button" class="admin-chip" id="togglePendingBtn">Show Pending Only</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="homestay">🏠 Homestays</button>
+        <button class="tab" data-cat="bazaar">🛒 Local Bazaar</button>
+        <button class="tab" data-cat="taxi">🚕 Return Taxi</button>
+      </div>
+
+      <div class="filters">
+        <select id="stateFilter"><option value="all">All States (India)</option></select>
+        <input type="text" id="searchInput" placeholder="Search city, state, title or phone..." />
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="add-btn" id="openModalBtn">+ Add Listing</button>
+      <button class="verify-top-btn" id="openVerifyBtn">✓ Verified ₹500/m</button>
+    </div>
+
+    <div class="stats-line" id="countLine">Loading listings...</div>
+    <div id="listings"></div>
+  </div>
+
+  <!-- Add Listing Modal -->
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <h2>Add New Listing</h2>
+      <form id="listingForm">
+        <span class="cat-picker-label">कैटेगरी चुनें (Select Category):</span>
+        <div class="cat-picker" id="catPicker">
+          <button type="button" class="cat-option selected" data-value="homestay">🏠 Homestay</button>
+          <button type="button" class="cat-option" data-value="bazaar">🛒 Bazaar</button>
+          <button type="button" class="cat-option" data-value="taxi">🚕 Taxi</button>
+        </div>
+        <input type="hidden" id="catInput" value="homestay" />
+
+        <div class="file-upload-box">
+          <span class="cat-picker-label" style="margin-bottom:4px;">📷 फ़ोटो अपलोड करें (Optional)</span>
+          <input type="file" id="photoInput" accept="image/*" />
+          <img id="photoPreview" class="photo-preview" alt="Preview" />
+        </div>
+
+        <input type="text" id="titleInput" placeholder="Title (e.g. Mountain View Homestay)" required maxlength="150" />
+        <select id="stateInput" required></select>
+        <input type="text" id="cityInput" placeholder="City (e.g. Kasol)" required />
+        <input type="text" id="priceInput" placeholder="Price (e.g. ₹1,200 / night)" required />
+        <input type="text" id="timeInput" placeholder="Time (e.g. 24x7 Check-in)" required />
+        <input type="tel" id="phoneInput" placeholder="Phone (e.g. 8091768596)" required minlength="7" maxlength="20" />
+
+        <div class="status-msg" id="uploadStatus"></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeModalBtn">Cancel</button>
+          <button type="submit" class="save-btn" id="saveListingBtn">Save Homestay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Verified Subscription UPI Modal -->
+  <div class="modal" id="verifyModal">
+    <div class="modal-box">
+      <h2>✓ Get Verified Badge</h2>
+      <p class="note">अपनी लिस्टिंग पर <strong>Verified</strong> बैज के लिए <strong>₹500 / महीना</strong> का सब्सक्रिप्शन लें। पेमेंट सीधे नीचे दी गई UPI ID पर जाएगा।</p>
+
+      <div class="upi-box">
+        <div style="font-size:12px; color:#475569; font-weight:600;">UPI ID (Yogi)</div>
+        <div class="upi-id" id="upiIdText">weirdbrain420@okaxis</div>
+        <button type="button" class="copy-btn" id="copyUpiBtn">Copy UPI ID</button>
+      </div>
+
+      <a class="upi-pay-btn" href="upi://pay?pa=weirdbrain420@okaxis&pn=Yogi&am=500&cu=INR&tn=Direct%20India%20Verified%20Subscription%20500">
+        Pay ₹500 via UPI App (GPay / PhonePe)
+      </a>
+
+      <p class="note">पेमेंट पूरा करने के बाद अपना UTR/Transaction ID और लिस्टिंग का नाम WhatsApp पर भेज दें ताकि आपकी लिस्टिंग को वेरिफाई किया जा सके।</p>
+
+      <a class="btn-wa" style="display:block; margin: 10px 0;" href="https://wa.me/918091768596?text=Hello%20Yogi%2C%20I%20have%20paid%20%E2%82%B9500%20for%20Direct%20India%20Verified%20Badge.%20My%20Transaction%20ID%20is%3A%20" target="_blank">
+        Send Payment Proof on WhatsApp
+      </a>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" id="closeVerifyBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secure Firebase Admin Login Modal -->
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-box">
+      <h2>🔐 Secure Admin Login</h2>
+      <p class="note">अपने Firebase Admin Email और Password से लॉगिन करें।</p>
+      <form id="adminLoginForm">
+        <input type="email" id="adminEmailInput" placeholder="Admin Email" required autocomplete="username" />
+        <input type="password" id="adminPassInput" placeholder="Admin Password" required autocomplete="current-password" />
+        <div class="err-msg" id="adminLoginErr"></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeAdminModalBtn">Cancel</button>
+          <button type="submit" class="save-btn" id="adminLoginSubmitBtn">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+      doc, updateDoc, deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Cloudinary Config
+    const CLOUDINARY_CLOUD_NAME = "Ncx4lpzq";
+    const CLOUDINARY_UPLOAD_PRESET = "Directindia_preset";
+
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyA8x7emP3KYPoebihEqrohUgeDNNVn2TN8",
+      authDomain: "directindia-da310.firebaseapp.com",
+      projectId: "directindia-da310",
+      storageBucket: "directindia-da310.firebasestorage.app",
+      messagingSenderId: "694264820847",
+      appId: "1:694264820847:web:e168b271bc62f6c580099a",
+      measurementId: "G-RBR7R5DSH2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const listingsRef = collection(db, "listings");
+
+    const allIndiaStates = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+      "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
+      "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+      "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+      "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+      "Uttar Pradesh", "Uttarakhand", "West Bengal",
+      "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+      "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ];
+
+    const defaultListings = [
+      { id: "d1", isDefault: true, category: "homestay", title: "Himalayan View Homestay", state: "Himachal Pradesh", city: "Kasol", price: "₹1,200 / night", time: "24x7 Check-in", phone: "8091768596", verified: true, imageUrl: "" },
+      { id: "d2", isDefault: true, category: "bazaar", title: "Fresh Apple & Honey Bazaar", state: "Himachal Pradesh", city: "Kullu", price: "₹350 / kg", time: "8 AM - 8 PM", phone: "8091768596", verified: true, imageUrl: "" },
+      { id: "d3", isDefault: true, category: "taxi", title: "Return Taxi: Manali to Chandigarh", state: "Himachal Pradesh", city: "Manali", price: "₹2,500 (One Way)", time: "24x7 Available", phone: "8091768596", verified: true, imageUrl: "" }
+    ];
+
+    let allListings = [...defaultListings];
+    let activeCategory = "all";
+    let isAdmin = false;
+    let currentAdminEmail = "";
+    let showPendingOnly = false;
+
+    const stateFilter = document.getElementById("stateFilter");
+    const stateInput = document.getElementById("stateInput");
+    const searchInput = document.getElementById("searchInput");
+    const listingsContainer = document.getElementById("listings");
+    const countLine = document.getElementById("countLine");
+    const addModal = document.getElementById("addModal");
+    const verifyModal = document.getElementById("verifyModal");
+
+    const adminBar = document.getElementById("adminBar");
+    const adminEmailLabel = document.getElementById("adminEmailLabel");
+    const adminStats = document.getElementById("adminStats");
+    const togglePendingBtn = document.getElementById("togglePendingBtn");
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const adminEmailInput = document.getElementById("adminEmailInput");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminLoginErr = document.getElementById("adminLoginErr");
+    const adminLoginSubmitBtn = document.getElementById("adminLoginSubmitBtn");
+
+    const catInput = document.getElementById("catInput");
+    const titleInput = document.getElementById("titleInput");
+    const priceInput = document.getElementById("priceInput");
+    const timeInput = document.getElementById("timeInput");
+    const photoInput = document.getElementById("photoInput");
+    const photoPreview = document.getElementById("photoPreview");
+    const saveListingBtn = document.getElementById("saveListingBtn");
+    const uploadStatus = document.getElementById("uploadStatus");
+
+    const catConfig = {
+      homestay: { title: "Title (e.g. Mountain View Homestay)", price: "Price (e.g. ₹1,200 / night)", time: "Time (e.g. 24x7 Check-in)", btn: "Save Homestay" },
+      bazaar: { title: "Item / Shop Name (e.g. Fresh Apple Bazaar)", price: "Price (e.g. ₹350 / kg)", time: "Timing (e.g. 8 AM - 8 PM)", btn: "Save Bazaar Item" },
+      taxi: { title: "Route (e.g. Return Taxi: Delhi to Manali)", price: "Fare (e.g. ₹2,500 One Way)", time: "Time (e.g. Available Now / 24x7)", btn: "Save Taxi" }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function updateAdminUI() {
+      if (isAdmin) {
+        adminBar.classList.add("active");
+        adminEmailLabel.textContent = currentAdminEmail ? `🔐 Admin: ${currentAdminEmail}` : "🔐 Admin Mode Active";
+        const liveItems = allListings.filter(i => !i.isDefault);
+        const verifiedCount = liveItems.filter(i => i.verified).length;
+        const pendingCount = liveItems.length - verifiedCount;
+        adminStats.textContent = `Live Listings: ${liveItems.length} • Verified: ${verifiedCount} • Pending: ${pendingCount}`;
+        togglePendingBtn.classList.toggle("on", showPendingOnly);
+        togglePendingBtn.textContent = showPendingOnly ? "Showing Pending Only ✓" : "Show Pending Only";
+      } else {
+        adminBar.classList.remove("active");
+        showPendingOnly = false;
+      }
+    }
+
+    // Track real Firebase Auth session
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        isAdmin = true;
+        currentAdminEmail = user.email || "";
+      } else {
+        isAdmin = false;
+        currentAdminEmail = "";
+        showPendingOnly = false;
+      }
+      updateAdminUI();
+      renderListings();
+    });
+
+    // Secret 5-Tap Trigger on Header Title
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        if (isAdmin) {
+          alert("Admin Mode पहले से चालू है!");
+        } else {
+          adminEmailInput.value = "";
+          adminPassInput.value = "";
+          adminLoginErr.textContent = "";
+          adminLoginModal.classList.add("open");
+          setTimeout(() => adminEmailInput.focus(), 100);
+        }
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      }
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      adminLoginErr.textContent = "";
+      adminLoginSubmitBtn.disabled = true;
+      adminLoginSubmitBtn.textContent = "Checking...";
+
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          adminEmailInput.value.trim(),
+          adminPassInput.value
+        );
+        adminLoginModal.classList.remove("open");
+      } catch (err) {
+        console.error("Auth error:", err);
+        adminLoginErr.textContent = "ईमेल या पासवर्ड गलत है, या Firebase Authentication चालू नहीं है।";
+      } finally {
+        adminLoginSubmitBtn.disabled = false;
+        adminLoginSubmitBtn.textContent = "Login";
+      }
+    });
+
+    document.getElementById("closeAdminModalBtn").addEventListener("click", () => {
+      adminLoginModal.classList.remove("open");
+    });
+    adminLoginModal.addEventListener("click", (e) => {
+      if (e.target === adminLoginModal) adminLoginModal.classList.remove("open");
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.error("Logout error:", err);
+      }
+    });
+
+    togglePendingBtn.addEventListener("click", () => {
+      showPendingOnly = !showPendingOnly;
+      updateAdminUI();
+      renderListings();
+    });
+
+    function selectCategoryOption(val) {
+      document.querySelectorAll("#catPicker .cat-option").forEach(b => {
+        b.classList.toggle("selected", b.dataset.value === val);
+      });
+      catInput.value = val;
+      titleInput.placeholder = catConfig[val].title;
+      priceInput.placeholder = catConfig[val].price;
+      timeInput.placeholder = catConfig[val].time;
+      saveListingBtn.textContent = catConfig[val].btn;
+    }
+
+    document.querySelectorAll("#catPicker .cat-option").forEach(btn => {
+      btn.addEventListener("click", () => selectCategoryOption(btn.dataset.value));
+    });
+
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      if (file) {
+        photoPreview.src = URL.createObjectURL(file);
+        photoPreview.style.display = "block";
+      } else {
+        photoPreview.style.display = "none";
+      }
+    });
+
+    function populateStates() {
+      const currentVal = stateFilter.value;
+      const optionsHtml = allIndiaStates.map(s => `<option value="${s}">${s}</option>`).join("");
+      stateFilter.innerHTML = '<option value="all">All States (India)</option>' + optionsHtml;
+      stateInput.innerHTML = '<option value="" disabled selected>Select State / UT</option>' + optionsHtml;
+      if (allIndiaStates.includes(currentVal)) stateFilter.value = currentVal;
+    }
+
+    function renderListings() {
+      const selectedState = stateFilter.value;
+      const queryText = searchInput.value.toLowerCase().trim();
+
+      const filtered = allListings.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchState = selectedState === "all" || item.state === selectedState;
+        const matchPending = !isAdmin || !showPendingOnly || !item.verified;
+        const matchSearch = !queryText ||
+          (item.title || "").toLowerCase().includes(queryText) ||
+          (item.city || "").toLowerCase().includes(queryText) ||
+          (item.state || "").toLowerCase().includes(queryText) ||
+          String(item.phone || "").includes(queryText);
+        return matchCat && matchState && matchPending && matchSearch;
+      });
+
+      countLine.textContent = `Showing ${filtered.length} listing${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        listingsContainer.innerHTML = '<div class="empty">इस फ़िल्टर में अभी कोई लिस्टिंग नहीं है। <strong>+ Add Listing</strong> पर क्लिक करके नई लिस्टिंग जोड़ें!</div>';
+        return;
+      }
+
+      listingsContainer.innerHTML = filtered.map(item => {
+        const cleanPhone = String(item.phone || "").replace(/\D/g, "");
+        const safeUrl = (item.imageUrl && /^https?:\/\//i.test(item.imageUrl)) ? escapeHtml(item.imageUrl) : "";
+        const imgHtml = safeUrl ? `<img class="card-img" src="${safeUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />` : "";
+
+        let adminControlsHtml = "";
+        if (isAdmin) {
+          if (item.isDefault) {
+            adminControlsHtml = `<div class="admin-card-actions"><span class="meta">Sample listing (पहली असली लिस्टिंग जुड़ते ही अपने-आप हट जाएगी)</span></div>`;
+          } else {
+            adminControlsHtml = `
+              <div class="admin-card-actions">
+                <button type="button" class="btn-admin-verify ${item.verified ? "is-verified" : ""}" data-action="toggle-verify" data-id="${escapeHtml(item.id)}" data-verified="${item.verified ? "true" : "false"}">
+                  ${item.verified ? "✕ Remove Verified" : "✓ Approve Verified"}
+                </button>
+                <button type="button" class="btn-admin-delete" data-action="delete" data-id="${escapeHtml(item.id)}">
+                  🗑 Delete
+                </button>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div class="card">
+            ${imgHtml}
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge">${escapeHtml(item.category)}</span>
+                ${item.verified ? '<span class="badge-verified">✓ Verified</span>' : ''}
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <div class="meta">📍 ${escapeHtml(item.city)}, ${escapeHtml(item.state)}</div>
+              <div class="meta">🕒 ${escapeHtml(item.time)}</div>
+              <div class="price">${escapeHtml(item.price)}</div>
+              <div class="actions">
+                <a class="btn-call" href="tel:${cleanPhone}">Call Now</a>
+                <a class="btn-wa" href="https://wa.me/91${cleanPhone}" target="_blank">WhatsApp</a>
+              </div>
+              ${adminControlsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Admin Verify & Delete Actions via Event Delegation
+    listingsContainer.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn || !isAdmin) return;
+
+      const action = btn.dataset.action;
+      const docId = btn.dataset.id;
+
+      if (action === "toggle-verify") {
+        const currentlyVerified = btn.dataset.verified === "true";
+        btn.disabled = true;
+        btn.textContent = "Updating...";
+        try {
+          await updateDoc(doc(db, "listings", docId), { verified: !currentlyVerified });
+        } catch (err) {
+          console.error("Verify update error:", err);
+          alert("अनुमति नहीं मिली! कृपया चेक करें कि Firestore Rules में आपका सही Admin UID जुड़ा है।");
+          btn.disabled = false;
+        }
+      } else if (action === "delete") {
+        if (!confirm("क्या आप सच में इस लिस्टिंग को हमेशा के लिए डिलीट करना चाहते हैं?")) return;
+        btn.disabled = true;
+        btn.textContent = "Deleting...";
+        try {
+          await deleteDoc(doc(db, "listings", docId));
+        } catch (err) {
+          console.error("Delete error:", err);
+          alert("अनुमति नहीं मिली! कृपया चेक करें कि Firestore Rules में आपका सही Admin UID जुड़ा है।");
+          btn.disabled = false;
+        }
+      }
+    });
+
+    // Real-time listener from Firebase Firestore
+    const q = query(listingsRef, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      const liveItems = [];
+      snapshot.forEach((docSnap) => {
+        liveItems.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      allListings = liveItems.length > 0 ? liveItems : defaultListings;
+      updateAdminUI();
+      renderListings();
+    }, (error) => {
+      console.error("Firestore error:", error);
+      allListings = defaultListings;
+      updateAdminUI();
+      renderListings();
+    });
+
+    // Upload image to Cloudinary
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        method: "POST",
+        body: formData
+      });
+      if (!res.ok) throw new Error("Cloudinary upload failed");
+      const data = await res.json();
+      return data.secure_url;
+    }
+
+    document.querySelectorAll("#categoryTabs .tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderListings();
+      });
+    });
+
+    stateFilter.addEventListener("change", renderListings);
+    searchInput.addEventListener("input", renderListings);
+
+    document.getElementById("openModalBtn").addEventListener("click", () => addModal.classList.add("open"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    addModal.addEventListener("click", (e) => {
+      if (e.target === addModal) addModal.classList.remove("open");
+    });
+
+    document.getElementById("openVerifyBtn").addEventListener("click", () => verifyModal.classList.add("open"));
+    document.getElementById("closeVerifyBtn").addEventListener("click", () => verifyModal.classList.remove("open"));
+    verifyModal.addEventListener("click", (e) => {
+      if (e.target === verifyModal) verifyModal.classList.remove("open");
+    });
+
+    document.getElementById("copyUpiBtn").addEventListener("click", () => {
+      const upiId = document.getElementById("upiIdText").textContent.trim();
+      const copyBtn = document.getElementById("copyUpiBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upiId).then(() => {
+          copyBtn.textContent = "Copied! ✓";
+          setTimeout(() => copyBtn.textContent = "Copy UPI ID", 2000);
+        });
+      } else {
+        alert("UPI ID: " + upiId);
+      }
+    });
+
+    document.getElementById("listingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      saveListingBtn.disabled = true;
+      uploadStatus.textContent = "Saving listing...";
+
+      try {
+        let imageUrl = "";
+        const file = photoInput.files[0];
+        if (file) {
+          uploadStatus.textContent = "Uploading photo to Cloudinary...";
+          imageUrl = await uploadToCloudinary(file);
+        }
+
+        uploadStatus.textContent = "Saving to Direct India...";
+        await addDoc(listingsRef, {
+          category: catInput.value,
+          title: titleInput.value.trim(),
+          state: stateInput.value,
+          city: document.getElementById("cityInput").value.trim(),
+          price: priceInput.value.trim(),
+          time: timeInput.value.trim(),
+          phone: document.getElementById("phoneInput").value.trim(),
+          imageUrl: imageUrl,
+          verified: false,
+          createdAt: Date.now()
+        });
+
+        e.target.reset();
+        selectCategoryOption("homestay");
+        photoPreview.style.display = "none";
+        uploadStatus.textContent = "";
+        addModal.classList.remove("open");
+      } catch (err) {
+        console.error(err);
+        uploadStatus.textContent = "Error: कृपया सभी फ़ील्ड सही भरें और इंटरनेट चेक करें।";
+      } finally {
+        saveListingBtn.disabled = false;
+      }
+    });
+
+    populateStates();
+    updateAdminUI();
+    renderListings();
+  </script>
+</body>
+</html>
